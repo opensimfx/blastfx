@@ -51,6 +51,15 @@ on the blast, with a shake that arrives with the sound), **Exposure & Bloom** an
 scene camera stays active: the BlastFX camera is added beside it. Turn on **Use BlastFX Camera** to render
 through it; removing the blast gives your camera back. A scene with no camera uses the BlastFX one.
 
+**Destruction.** **Blow Up**: pick a collection, and every mesh in it shatters into Voronoi pieces (**Pieces** per
+object, smaller near the blast) whose cut faces are charred. The pieces fly on keyframed paths: thrown outward from
+the blast, faster the closer they were, under gravity, bouncing on the ground (the first surface below the blast).
+Keyframes, not a rigid-body simulation, so it is instant, repeatable and exports to any format, and it follows the
+blast's slow motion. Your objects are never edited: each gets one modifier that hides it from the detonation frame,
+where its pieces take over, and rebuilding or removing the blast takes it off again. **Scorch Mark** and **Crater**
+appear under a blast that is near the ground at detonation; set **Crater Ground** to your ground mesh and a Boolean
+cuts the crater's hole in it at that frame (also removed with the blast). Needs no bake.
+
 ### Look
 
 **Fire Temperature**, **Smoke Density**, **Turbulence** and **Intensity** scale the type's defaults. They
@@ -100,6 +109,26 @@ than real.
 **Save as Preset** stores the current settings as a JSON preset in the add-on's user data folder (kept across
 updates) and adds it to the menu at once.
 See [PRESETS.md](PRESETS.md) for the factory presets.
+
+## Instant Blasts
+
+Pre-baked explosions for when a bake is too slow, for blocking out a shot, or for many blasts at once. Install the
+library once: download the library zip that comes with BlastFX, then **Instant Blasts > Install Library** and pick
+the zip (it is checked and unpacked into BlastFX's own user folder; the folder button shows where).
+
+Put the 3D cursor where the blast goes and press **Add at Cursor** under the blast you want:
+
+- **Start Frame**: the frame it goes off. Before it, the blast shows its first (nearly empty) frame; after its
+  last frame, the smoke holds.
+- **Size**: 1 is the size it was baked at. The smoke's density per metre is divided by the size, so it looks the
+  same at any size.
+- **Speed**: 2 plays twice as fast; below 1 is slow motion, with frames held, since there are no in-between frames.
+- **Physical Timing**: on by default. A blast s times bigger plays sqrt(s) times slower, as BlastFX's own sizes do.
+
+Each blast is a Volume object in the *BlastFX Library* collection with its own copy of the material, so you can
+move it, keyframe it and change its material like any object. What it cannot do that a baked blast can:
+destruction, debris, sparks, the camera effects and Re-bake Noise. The blasts are fixed shapes, so use a few
+different ones (or rotate and mirror them) when several are in view.
 
 ## Tips
 

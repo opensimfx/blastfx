@@ -1,5 +1,21 @@
 # Changelog
 
+## 1.2.0 (2026-12-03)
+
+- **Instant Blasts** (new panel): pre-baked explosions that play at once, with no bake. *Add at Cursor* sets the
+  frame it goes off, its size and its speed; bigger blasts unfold slower, as real ones do (Froude scaling), and the
+  smoke keeps its look at any size. Each blast is a Volume object with BlastFX's own fire and smoke material, so
+  it renders like a baked blast (measured: 0.1 % mean difference from the original bake). The library is a
+  separate download; *Install Library* reads its zip.
+
+- **Blow up your own objects** (*Components > Destruction > Blow Up*): meshes in a chosen collection shatter into
+  Voronoi pieces, smaller near the blast, with charred cut faces, and fly on keyframed ballistic paths (thrown
+  outward, faster when closer, bouncing on the ground below), each spraying out in its own direction, following the blast's slow motion. Instant, no bake,
+  exports anywhere. The originals are only hidden from the detonation frame by a modifier that rebuilding or
+  removing the blast takes off again.
+- **Scorch mark and crater** under a blast near the ground, appearing at detonation; with *Crater Ground* set, a
+  Boolean cuts the crater's hole in your ground at that frame.
+
 ## 1.1.0 (2026-11-28)
 
 - Fix: the background bake worker ran inside the installed add-on's folder, where Mantaflow wrote its 24 MB
